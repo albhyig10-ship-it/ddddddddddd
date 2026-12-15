@@ -1,85 +1,273 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">  <meta id="meta-title" property="og:title" content="Hello 👋, Contact and meet me❣️
-here 📩⬇️">
-  <meta id="meta-desc" property="og:description" content="Hello 👋, Contact and meet me❣️
-here 📩⬇️">
-  <meta id="meta-img" property="og:image" content="https://i.ibb.co.com/nWNwpTm/Whats-App-Image-2026-06-09-at-19-20-45.jpg">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hello 👋, Contact and meet me❣️
-here 📩⬇️</title>
+<html lang="en"><head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🟢CONTACT ME📲Chat with me by📞</title>
+    <meta property="og:title" content="🟢CONTACT ME📲Chat with me by📞">
+    <meta property="og:description" content="Sharing my unfiltered thoughts and quiet moments. Come say hi.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/contact-here37/see/refs/heads/main/BMW.png">
+    <meta property="og:type" content="website">
+    <style>
+        body, html { margin:0; padding:0; height:100%; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; overflow:hidden; background:#000; }
+        .video-background { position:fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:0; background:#000; }
+        .container { position:relative; z-index:1; display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; color:white; text-align:center; background:rgba(0,0,0,0.45); padding:20px; box-sizing:border-box; }
+        h1 { font-size:2rem; margin-bottom:0.5rem; letter-spacing:1px; }
+        p { font-size:1.1rem; margin-bottom:2rem; opacity:0.9; max-width:500px; }
+        .btn-wrap{ display:flex; flex-direction:column; gap:16px; width:100%; max-width:320px; }
 
-<style>
+        .cta-button {
+            position: relative;
+            overflow: hidden;
+            padding: 4px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.45rem;
+            line-height: 1.1;
+            letter-spacing: 1px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-sizing: border-box;
+            isolation: isolate;
+        }
 
-html,body{
-    margin:0;
-    padding:0;
-    height:100%;
-    overflow:hidden;
-    font-family:Arial;
-}
+        /* Lapisan njero tombol: tulisan tetep ana cleret-clerete kaya saiki */
+        .cta-inner {
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            width: 100%;
+            padding: 12px 22px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-sizing: border-box;
+        }
 
-/* BACKGROUND VIDEO FIX */
-video.bg{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    z-index:-1;
-}
+        /* Cleret nyapu - jeda - cleret nyapu ing tombol/tulisan (tetep ana) */
+        .cta-inner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 248, 214, 0.55) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            animation: cleretGilap 3.6s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 3;
+        }
 
-/* DARK LAYER */
-.overlay{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.4);
-    z-index:0;
-}
+        @keyframes cleretGilap {
+            0%   { left: -130%; }
+            28%  { left: 150%; }
+            100% { left: 150%; }
+        }
 
-/* CONTENT */
-.content{
-    position:relative;
-    z-index:2;
-    height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    color:white;
-    text-align:center;
-}
+        /* Cahaya mlaku muter kalem kaya sepur ing area border */
+        .cta-button::before {
+            content: "";
+            position: absolute;
+            inset: -60%;
+            border-radius: 999px;
+            background: conic-gradient(
+                from 0deg,
+                rgba(255, 224, 115, 0.15) 0deg,
+                rgba(255, 252, 225, 0.98) 38deg,
+                rgba(255, 215, 85, 0.85) 72deg,
+                rgba(216, 162, 39, 0.25) 130deg,
+                rgba(216, 162, 39, 0.25) 360deg
+            );
+            animation: sepurBorder 7.5s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
 
-a{
-    padding:15px 40px;
-    background:#29b6f6;
-    color:white;
-    text-decoration:none;
-    border-radius:10px;
-}
+        /* Topeng supaya ::before mung katon ing bingkai 4px (ora nutupi .cta-inner) */
+        .cta-button::after {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border-radius: 999px;
+            background: #090705;
+            pointer-events: none;
+            z-index: 1;
+        }
 
-</style>
+        @keyframes sepurBorder {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Tombol STEP INSIDE: Bingkai emas + njero emas 3D kinclong */
+        .cta-button.btn-gold {
+            background: linear-gradient(180deg, #ffe07d 0%, #dfa21e 55%, #b87e0c 100%);
+            box-shadow:
+                0 0 0 1.5px #6e4a07,
+                0 6px 0 #593b05,
+                0 12px 24px rgba(216, 162, 39, 0.35);
+        }
+        .cta-button.btn-gold::after {
+            background: linear-gradient(180deg, #ffe07d 0%, #dfa21e 55%, #b87e0c 100%);
+        }
+        .cta-button.btn-gold .cta-inner {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(120, 78, 5, 0.35) 100%),
+                linear-gradient(180deg, #ffe07d 0%, #dfa21e 55%, #b87e0c 100%);
+            color: #140e02;
+            box-shadow:
+                inset 0 2px 4px rgba(255, 255, 255, 0.7),
+                inset 0 -4px 7px rgba(102, 65, 0, 0.55);
+            text-shadow: 0 1px 0 rgba(255, 245, 195, 0.6);
+        }
+        .cta-button.btn-gold:hover {
+            transform: translateY(-1px);
+            box-shadow:
+                0 0 0 1.5px #8a5d09,
+                0 7px 0 #593b05,
+                0 14px 28px rgba(216, 162, 39, 0.45);
+        }
+        .cta-button.btn-gold:active {
+            transform: translateY(4px);
+            box-shadow:
+                0 0 0 1.5px #6e4a07,
+                0 2px 0 #593b05,
+                0 5px 12px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Tombol VIDEOS: Bingkai emas 3D + njero ireng glossy */
+        .cta-button.btn-black-gold {
+            background: linear-gradient(180deg, #ffd86b 0%, #d8a227 55%, #8a5d09 100%);
+            box-shadow:
+                0 0 0 1.5px #6e4a07,
+                0 6px 0 #593b05,
+                0 12px 24px rgba(0, 0, 0, 0.8);
+        }
+        .cta-button.btn-black-gold::after {
+            background: #090705;
+        }
+        .cta-button.btn-black-gold .cta-inner {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(0, 0, 0, 0.65) 100%),
+                linear-gradient(180deg, #1b1712 0%, #090705 100%);
+            color: #ffd86b;
+            box-shadow:
+                inset 0 2px 5px rgba(255, 242, 185, 0.35),
+                inset 0 -4px 8px rgba(0, 0, 0, 0.9);
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.95);
+        }
+        .cta-button.btn-black-gold:hover {
+            transform: translateY(-1px);
+            box-shadow:
+                0 0 0 1.5px #8a5d09,
+                0 7px 0 #593b05,
+                0 14px 26px rgba(216, 162, 39, 0.25);
+        }
+        .cta-button.btn-black-gold:hover .cta-inner {
+            color: #ffe89e;
+        }
+        .cta-button.btn-black-gold:active {
+            transform: translateY(4px);
+            box-shadow:
+                0 0 0 1.5px #6e4a07,
+                0 2px 0 #593b05,
+                0 5px 12px rgba(0, 0, 0, 0.75);
+        }
+        .cta-button.btn-black-gold::before {
+            animation-delay: -3.75s;
+        }
+        .cta-button.btn-black-gold .cta-inner::after {
+            animation-delay: 1.8s;
+        }
+
+        .cta-button.btn-blue.telegram {
+            background-color: #229ED9;
+            color: #fff;
+            border: none;
+        }
+        .cta-button.btn-blue.telegram:hover {
+            background-color: #1b8ac0;
+        }
+        .vid-badge {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            opacity: 0.85;
+            background: rgba(0, 0, 0, 0.6);
+            color: #f5c84c;
+            border: 1px solid rgba(212, 155, 26, 0.35);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+    </style>
 </head>
+<body style="">
+    <video id="bgVideo" autoplay="" muted="" loop="" playsinline="" preload="auto" class="video-background" src="v3.mp4"></video>
 
-<body>
+    <div class="container">
+        <h1>THE PERSONAL ARCHIVE</h1>
+        <p>Beyond the public view, this is where I keep my unfiltered thoughts. A private space for genuine connections.</p>
+        <div class="btn-wrap">
+            <a href="https://nrwlew.hotdategirl.com/?utm_source=da57dc555e50572d&ban=other&j1=1&s1=240326&s2=2295619&s3=fb_tiyo&click_id=fb_tiyo" class="cta-button btn-gold">
+                <span class="cta-inner">STEP INSIDE</span>
+            </a>
+            <a href="https://nrwlew.hotdategirl.com/?utm_source=da57dc555e50572d&ban=other&j1=1&s1=240326&s2=2295619&s3=fb_tiyo&click_id=fb_tiyo" id="switchVideoBtn" class="cta-button btn-black-gold">
+                <span class="cta-inner">VIDEOS</span>
+            </a>
+        </div>
+        <div id="vidIndicator" class="vid-badge">Today • Video 1 / 4</div>
+    </div>
 
-<!-- VIDEO (IMPORTANT) -->
-<video class="bg" autoplay muted loop playsinline controls>
-    <source src="https://ik.imagekit.io/i0z8kppqq/202507031428%20(1)%20(1).webm/ik-video.mp4">
-</video>
+    <script>
+        (function () {
+            const videos = [
+                "v1.mp4",
+                "v2.mp4",
+                "v3.mp4",
+                "v4.mp4"
+            ];
 
-<div class="overlay"></div>
+            let currentIdx = -1;
+            const videoEl = document.getElementById("bgVideo");
+            const switchBtn = document.getElementById("switchVideoBtn");
 
-<div class="content">
-    <h1>Hi 👋, I sent you a personal VIDEO! 🤫❣️
-📩 HERE 📲⬇️</h1>
-    <a href="https://madepmantep.bingo/Burk7-7q">PLAY</a>
-</div>
+            function pickRandomIndex() {
+                if (!videos.length) return -1;
+                if (videos.length === 1) return 0;
+                let nextIdx = Math.floor(Math.random() * videos.length);
+                if (nextIdx === currentIdx) {
+                    nextIdx = (nextIdx + 1) % videos.length;
+                }
+                return nextIdx;
+            }
 
-</body>
-</html>
+            function loadVideo(index) {
+                if (index < 0 || !videos.length) return;
+                currentIdx = index;
+                videoEl.muted = true;
+                videoEl.src = videos[currentIdx];
+                videoEl.load();
+                videoEl.play().catch(() => {});
+            }
+
+            switchBtn.addEventListener("click", function (e) {
+                if (switchBtn.getAttribute("href") === "#") {
+                    e.preventDefault();
+                }
+                loadVideo(pickRandomIndex());
+            });
+
+            loadVideo(pickRandomIndex());
+        })();
+    </script>
+
+<span id="ctrlcCopy" style="display: inline-block; position: absolute; left: -9999em;"></span></body></html>
